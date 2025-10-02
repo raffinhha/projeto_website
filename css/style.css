@@ -1,0 +1,13 @@
+body{
+    background-color: rgb(156, 156, 224);
+    text-align: center;
+}
+
+.card{
+    width: 400px;
+    padding: 10px;
+    box-shadow: 5ps 5px 10px rgb(44, 54, 102);
+}
+
+
+
