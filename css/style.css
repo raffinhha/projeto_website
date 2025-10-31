@@ -1,13 +1,150 @@
-body{
-    background-color: rgb(156, 156, 224);
-    text-align: center;
+/*
+  CSS Customizado para o Projeto DSA1 - Tema BK' (Rap Nacional)
+  Arquivo: style.css
+*/
+
+/* 1. VARIÁVEIS DE COR E ESTILO BASE (Tema Urbano/Dark) */
+:root {
+    --primary-color: #0d6efd; /* Azul de destaque (Link e Botões) */
+    --secondary-color: #dc3545; /* Vermelho/Destaque */
+    --text-color: #f8f9fa; /* Branco para texto em fundo escuro */
+    --dark-color: #212529; /* Fundo escuro/Preto */
+    --light-bg: #f8f9fa; /* Fundo claro para seções de contraste */
+    --transition-speed: 0.3s;
 }
 
-.card{
-    width: 400px;
-    padding: 10px;
-    box-shadow: 5ps 5px 10px rgb(44, 54, 102);
+body {
+    font-family: 'Arial', sans-serif;
+    /* Define o fundo principal como escuro para um tema de rap */
+    background-color: var(--dark-color);
+    color: var(--text-color); /* Garante que o texto seja legível */
+}
+
+/* Garante que o texto do body seja herdado, mas ajusta a cor global */
+.container, main, section {
+    color: inherit; 
 }
 
 
+/* 2. ESTILOS DE COMPONENTES BOOTSTRAP */
 
+/* Ajuste de cor do Navbar (bg-dark) */
+.navbar-dark .navbar-brand {
+    color: var(--primary-color);
+}
+.navbar-dark .nav-link {
+    color: rgba(255, 255, 255, 0.75);
+}
+.navbar-dark .nav-link.active, .navbar-dark .nav-link:hover {
+    color: var(--primary-color);
+}
+
+/* Estilo para os botões 'dark' para usarem o Primary color do tema (Azul) */
+.btn-dark {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    transition: background-color var(--transition-speed);
+}
+.btn-dark:hover {
+    background-color: #0b5ed7 !important; /* Um azul um pouco mais escuro */
+    border-color: #1b5fc5 !important;
+}
+
+/* Estilo para o botão outline */
+.btn-outline-dark {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+.btn-outline-dark:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+
+/* 3. HOME (BANNER) - Regras herdadas do index.html */
+#home .bg-image {
+    background-color: rgba(0, 0, 0, 0.5); 
+    background-blend-mode: darken; 
+}
+
+#home h1, #home h4 {
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9); 
+}
+
+
+/* 4. SEÇÃO DE BIOGRAFIA (IMAGEM DO ARTISTA) */
+.custom-profile-img {
+    /* Pequeno toque artístico para a foto de perfil */
+    border: 5px solid var(--primary-color);
+    /* Mantém a rotação suave */
+    transform: rotate(-2deg); 
+    transition: transform var(--transition-speed);
+}
+
+.custom-profile-img:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+
+/* 5. CARDS DE ÁLBUNS (GALERIA) */
+/* Estilo para as capas de álbum na seção de informações (Gigantes, Castelos, etc.) */
+.custom-album-img {
+    height: 300px; /* Altura ideal para capas de álbum em cards */
+    object-fit: cover;
+    width: 100%;
+    transition: transform 0.4s ease-in-out;
+}
+
+/* Estilo para as imagens da galeria (na página galeria.html) */
+.custom-gallery-img {
+    height: 250px; 
+    object-fit: cover; 
+    width: 100%; 
+    transition: transform 0.4s ease-in-out;
+}
+
+/* Efeito de hover nos cartões */
+.card {
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    border-radius: 10px; 
+    background-color: #2a2e31 !important; /* Cor de fundo ligeiramente mais clara que o body */
+    color: var(--text-color);
+}
+
+.card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5) !important; /* Sombra mais escura */
+}
+
+.card:hover .custom-album-img, .card:hover .custom-gallery-img {
+    transform: scale(1.03);
+}
+
+
+/* 6. PADDING GERAL E ALINHAMENTO */
+section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+/* Títulos das seções em cor de destaque */
+h2 {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+
+/* 7. AJUSTE DE ÂNCORA FIXA (SCROLL OFFSET) */
+:target::before {
+    content: "";
+    display: block;
+    height: 60px; 
+    margin: -60px 0 0; 
+}
+
+
+/* 8. RODAPÉ */
+footer {
+    background-color: var(--dark-color) !important;
+    border-top: 3px solid var(--secondary-color); /* Destaque em Vermelho */
+}
